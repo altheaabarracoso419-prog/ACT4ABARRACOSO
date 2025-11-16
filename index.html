@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Strategy Navigator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5', // Indigo-600
+                        'secondary': '#6366f1', // Indigo-500
+                        'background-light': '#f9fafb', // Gray-50
+                        'card-light': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.5s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* General container styling */
+        .page-container {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1.5rem;
+        }
+        .animate-delay {
+            animation-delay: 0.1s;
+        }
+    </style>
+</head>
+<body class="bg-background-light min-h-screen font-sans antialiased text-gray-800">
+
+    <div id="app">
+        <!-- Navigation Header -->
+        <header class="sticky top-0 z-10 bg-card-light shadow-md">
+            <nav class="page-container flex items-center justify-between py-4">
+                <!-- Logo/Brand -->
+                <a href="#" onclick="changePage('home')" class="text-2xl font-bold text-primary hover:text-secondary transition duration-300">
+                    Mktg Navigator
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex space-x-6">
+                    <button class="nav-link" data-page="home">Home</button>
+                    <button class="nav-link" data-page="bases">4 Bases</button>
+                    <button class="nav-link" data-page="steps">Segmentation Steps</button>
+                    <button class="nav-link" data-page="targeting">Targeting Strategies</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition duration-150" aria-label="Toggle menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Mobile Menu (Overlay) -->
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-black bg-opacity-50 z-20">
+            <div class="bg-card-light w-64 h-full p-6 shadow-2xl">
+                <div class="flex justify-end mb-8">
+                    <button id="close-menu-btn" class="text-gray-700 hover:text-primary transition duration-150" aria-label="Close menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex flex-col space-y-4">
+                    <button class="mobile-nav-link" data-page="home">Home</button>
+                    <button class="mobile-nav-link" data-page="bases">4 Bases of Segmentation</button>
+                    <button class="mobile-nav-link" data-page="steps">Segmentation Steps</button>
+                    <button class="mobile-nav-link" data-page="targeting">Targeting Strategies</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <main class="page-container mt-10" id="content-area">
+            <!-- Content will be rendered here by JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        const contentArea = document.getElementById('content-area');
+        let currentPage = 'home';
+        
+        // --- Content Definitions ---
+
+        // Helper function for the 4 Bases page
+        const basesData = [
+            { icon: '🗺️', title: 'Geographic', description: 'Dividing the market based on location, such as nations, regions, states, counties, cities, or neighborhoods. Crucial for localizing products/ads.' },
+            { icon: '👨‍👩‍👧‍👦', title: 'Demographic', description: 'Dividing the market based on variables like age, gender, income, education, occupation, and family size. The easiest to measure.' },
+            { icon: '🧠', title: 'Psychographic', description: 'Dividing the market based on social class, lifestyle, or personality characteristics (AIO: Activities, Interests, and Opinions).'},
+            { icon: '🛒', title: 'Behavioral', description: 'Dividing the market based on consumer knowledge, attitudes, uses, or responses to a product (e.g., benefits sought, usage rate, and loyalty status).' },
+        ];
+        const renderBaseCard = (data, index) => `
+            <div class="bg-card-light p-6 rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl hover:border-primary border border-transparent flex flex-col items-center text-center animate-fadeIn" style="animation-delay: ${index * 0.1}s;">
+                <div class="text-5xl mb-4 p-3 bg-indigo-100 rounded-full">${data.icon}</div>
+                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">${data.title}</h3>
+                <p class="text-gray-600">${data.description}</p>
+            </div>
+        `;
+        const basesContent = `
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                ${basesData.map(renderBaseCard).join('')}
+            </div>
+        `;
+
+        // Helper function for the Steps page
+        const stepsData = [
+            { step: 1, title: 'Define the Market', description: 'Clearly identify the overall market size and scope of your offering. Establish clear objectives.' },
+            { step: 2, title: 'Analyze Customer Needs', description: 'Conduct detailed research to understand needs, motivations, and purchasing patterns (using the 4 Bases).' },
+            { step: 3, title: 'Develop Segments', description: 'Form distinct groups that are measurable, accessible, substantial, differentiable, and actionable.' },
+            { step: 4, title: 'Evaluate Segment Attractiveness', description: 'Assess each segment’s size, growth rate, structural attractiveness, and fit with company resources.' },
+            { step: 5, title: 'Select Target Market(s)', description: 'Choose the most attractive and viable segment(s) to focus marketing efforts on (This leads to the Targeting stage).' },
+        ];
+
+        const renderStepCard = (data, index) => `
+            <div class="flex items-start bg-card-light p-6 rounded-2xl shadow-lg border-l-4 border-primary transition duration-300 hover:shadow-xl hover:bg-indigo-50 animate-fadeIn" style="animation-delay: ${index * 0.1}s;">
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-primary text-white text-xl font-bold rounded-full mr-4 shadow-md">${data.step}</div>
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-1">${data.title}</h3>
+                    <p class="text-gray-600">${data.description}</p>
+                </div>
+            </div>
+        `;
+
+        const stepsContent = `
+            <div class="space-y-6 max-w-4xl mx-auto">
+                ${stepsData.map(renderStepCard).join('')}
+            </div>
+        `;
+
+        // Helper function for the Targeting page
+        const targetingData = [
+            { icon: '🎯', title: 'Undifferentiated (Mass)', description: 'Strategy that ignores market segment differences and targets the whole market with one offer, focusing on common needs.' },
+            { icon: '📊', title: 'Differentiated (Segmented)', description: 'Targeting several market segments and designing separate offers/products for each, leading to higher costs but a stronger market position.' },
+            { icon: '🔭', title: 'Concentrated (Niche)', description: 'Focusing on a single, well-defined segment or niche, achieving a large share of a small, specific market and specializing resources.' },
+            { icon: '📍', title: 'Micromarketing (Local/Individual)', description: 'Tailoring products and marketing programs to the needs and wants of specific individuals and local customer groups (e.g., personalization).' },
+        ];
+
+        const renderTargetingCard = (data, index) => `
+            <div class="bg-card-light p-6 rounded-2xl shadow-xl transition duration-300 flex flex-col h-full hover:shadow-2xl hover:ring-2 ring-secondary animate-fadeIn" style="animation-delay: ${index * 0.1}s;">
+                <div class="text-5xl mb-4 text-center">${data.icon}</div>
+                <h3 class="text-2xl font-extrabold text-gray-900 mb-2 text-center">${data.title}</h3>
+                <p class="text-gray-600 flex-grow">${data.description}</p>
+            </div>
+        `;
+
+        const targetingContent = `
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                ${targetingData.map(renderTargetingCard).join('')}
+            </div>
+        `;
+
+        // --- Page Structure ---
+        const pages = {
+            'home': {
+                title: 'Marketing Strategy Hub: Segmentation & Targeting',
+                content: `
+                    <div class="text-center py-20 px-6 bg-card-light rounded-3xl shadow-2xl border-t-8 border-primary animate-fadeIn">
+                        <h1 class="text-6xl font-extrabold text-primary mb-6 leading-tight">The Marketing Funnel Navigator</h1>
+                        <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-12">Master the fundamental concepts of market segmentation and effective targeting strategies to build a successful and profitable marketing plan.</p>
+                        <button onclick="changePage('bases')" class="bg-primary text-white text-lg px-10 py-4 rounded-xl shadow-lg hover:bg-secondary transition duration-300 transform hover:scale-105 font-semibold">
+                            Start Segmentation Journey →
+                        </button>
+                    </div>
+                `
+            },
+            'bases': {
+                title: 'The 4 Core Bases of Market Segmentation',
+                subtitle: 'Segments must be measurable, accessible, substantial, and actionable.',
+                content: basesContent
+            },
+            'steps': {
+                title: 'The Essential 5 Steps in the Segmentation Process',
+                subtitle: 'A systematic approach to identifying and evaluating target markets.',
+                content: stepsContent
+            },
+            'targeting': {
+                title: 'Mastering Targeting Strategies',
+                subtitle: 'The four main approaches to serving the identified market segments.',
+                content: targetingContent
+            }
+        };
+
+        // --- Core Application Logic ---
+
+        /**
+         * Renders the content for the specified page key.
+         * @param {string} pageKey - The key of the page to render ('home', 'bases', 'steps', 'targeting').
+         */
+        const renderPage = (pageKey) => {
+            const page = pages[pageKey];
+            if (!page) return;
+
+            currentPage = pageKey;
+            
+            // Update the URL hash for better back/forward navigation
+            history.pushState(null, '', `#${pageKey}`);
+
+            // Construct the HTML for the page content
+            const html = `
+                ${pageKey !== 'home' ? 
+                    `<header class="mb-10 text-center animate-fadeIn">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-2">${page.title}</h1>
+                        <p class="text-lg text-gray-500">${page.subtitle}</p>
+                        <div class="h-1 w-20 bg-primary mx-auto mt-4 rounded-full"></div>
+                    </header>` : ''
+                }
+                <section id="page-content" class="pb-10">
+                    ${page.content}
+                </section>
+            `;
+
+            contentArea.innerHTML = html;
+            
+            // Update active navigation link styles
+            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+                link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'bg-indigo-50', 'hover:bg-indigo-100');
+                if (link.dataset.page === pageKey) {
+                    link.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+                    if (link.classList.contains('mobile-nav-link')) {
+                        link.classList.add('bg-indigo-50', 'hover:bg-indigo-100');
+                    }
+                }
+            });
+            window.scrollTo(0, 0); // Scroll to top on page change
+        };
+        
+        // Expose a global function for button clicks (e.g., from the Home page)
+        window.changePage = (key) => {
+            renderPage(key);
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        };
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check URL hash for initial page load
+            const initialPage = window.location.hash.substring(1) || 'home';
+            renderPage(initialPage);
+
+            // Handle browser back/forward buttons
+            window.addEventListener('popstate', () => {
+                const newPage = window.location.hash.substring(1) || 'home';
+                if (newPage !== currentPage) {
+                    renderPage(newPage);
+                }
+            });
+
+            // Desktop Nav Links setup
+            document.querySelectorAll('.nav-link').forEach(button => {
+                button.classList.add('text-gray-600', 'hover:text-primary', 'transition', 'duration-150', 'py-1', 'px-2');
+                button.addEventListener('click', () => changePage(button.dataset.page));
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenu = document.getElementById('mobile-menu');
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+            });
+            document.getElementById('close-menu-btn').addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+
+            // Mobile Nav Links setup (using the changePage global function)
+            document.querySelectorAll('.mobile-nav-link').forEach(button => {
+                button.classList.add('text-lg', 'font-medium', 'text-gray-700', 'p-3', 'rounded-lg');
+                button.addEventListener('click', () => changePage(button.dataset.page));
+            });
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
